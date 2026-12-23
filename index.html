@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tavant BD &amp; Inside Sales Command Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1B33;
+      --navy-soft: #162B4D;
+      --accent: #E65C2E;
+      --accent-dark: #C4461B;
+      --outlook: #0078D4;
+      --sf: #00A1E0;
+      --green: #0F8A5F;
+      --bg: #F5F7FB;
+      --card: #FFFFFF;
+      --line: #E2E8F0;
+      --text: #0F172A;
+      --muted: #52627A;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(11, 27, 51, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 27, 51, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #F38B4A);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.68); margin-top: 2px; }
+
+    .clock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-outlook { background: var(--outlook); color: #fff; }
+    .btn-outlook:hover { filter: brightness(0.92); }
+    .btn-sf { background: var(--sf); color: #fff; }
+    .btn-sf:hover { filter: brightness(0.92); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { filter: brightness(0.92); }
+    .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+    .btn-ghost:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .btn-dark-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.18); }
+    .btn-dark-ghost:hover { background: rgba(255,255,255,0.18); }
+    .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.77rem; border-radius: 8px; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    /* Hero Banner */
+    .hero-strip {
+      background: linear-gradient(125deg, #0B1B33 0%, #163159 62%, #233E68 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 16px 38px rgba(11, 27, 51, 0.16);
+    }
+    @media (max-width: 860px) { .hero-strip { grid-template-columns: 1fr; padding: 20px; } }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub { margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; line-height: 1.55; max-width: 58ch; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi-box small { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.68); }
+    .kpi-box strong { display: block; font-size: 1.35rem; font-family: var(--mono); margin-top: 3px; color: #fff; }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 44px;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: #94A3B8; color: var(--navy); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 8px 18px rgba(11, 27, 51, 0.14);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .card-sub { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Pills & Form Controls */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      border: 1.5px solid var(--line);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+    .pill[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .field-grid { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy); }
+    .field textarea { resize: vertical; min-height: 165px; line-height: 1.55; }
+
+    /* Product Pitch Box */
+    .solution-box {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .solution-box h4 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); }
+    .solution-box p { margin: 0 0 10px; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+    .proof-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .proof-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #E8F5EF;
+      color: var(--green);
+    }
+
+    /* Objection Battlecards */
+    .objection-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .objection-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .objection-body {
+      display: none;
+      padding: 0 14px 13px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+    .objection-item.open .objection-body { display: block; }
+
+    /* ROI Panel */
+    .roi-big {
+      background: linear-gradient(135deg, #0B1B33, #17345E);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .roi-big small { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: #FDBA74; font-weight: 700; }
+    .roi-big .amount { font-family: var(--mono); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; margin: 4px 0 8px; }
+    .roi-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.85); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Pipeline List */
+    .lead-row {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .stage-badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .st-new { background: #E0F2FE; color: #0369A1; }
+    .st-contacted { background: #FEF3C7; color: #B45309; }
+    .st-discovery { background: #EDE9FE; color: #6D28D9; }
+    .st-sql { background: #DCFCE7; color: #15803D; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 27, 51, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(11, 27, 51, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <div class="brand-title">Tavant BD &amp; Inside Sales Hub</div>
+          <div class="brand-sub" id="rep-subtitle">Tavant Platform™ · Touchless® · Manufacturing AI</div>
+        </div>
+      </div>
+
+      <div class="clock-bar">
+        <span class="clock-pill"><span class="live-dot"></span><span id="clock-ist">IST --:--</span></span>
+        <span class="clock-pill"><span id="clock-est">US EST --:--</span></span>
+        <span class="clock-pill" id="call-window-pill" style="color:#FDBA74;">Call Window</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-dark-ghost btn-sm" id="btn-open-connect" type="button">Salesforce &amp; Outlook Setup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div>
+        <span class="eyebrow">Tavant Inside Sales &amp; Business Development</span>
+        <h1 class="hero-title">Research less. Pitch sharper. Sync straight to Outlook &amp; Salesforce.</h1>
+        <p class="hero-sub">Built around Tavant's 2026 AI product suite—map prospect pain points to Touchless® Lending, Warranty.AI, or Tavant Platform™, model live ROI, launch pre-filled Outlook emails &amp; invites, and export Salesforce-ready leads.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>Active Pipeline</small><strong id="kpi-pipeline">$0</strong></div>
+        <div class="kpi-box"><small>Open Prospects</small><strong id="kpi-leads">0</strong></div>
+        <div class="kpi-box"><small>SQL / Qualified</small><strong id="kpi-sql">0</strong></div>
+        <div class="kpi-box"><small>Connectors</small><strong style="font-size:0.95rem; color:#86EFAC;" id="kpi-sync">Outlook + SF Ready</strong></div>
+      </div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Sales Workbench Sections">
+      <button class="tab-btn" type="button" role="tab" data-tab="pitch" aria-selected="true">1. Vertical Pitch &amp; ROI</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="outreach" aria-selected="false">2. Outlook Outreach &amp; Invite</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="pipeline" aria-selected="false">3. Salesforce Pipeline &amp; CSV</button>
+    </nav>
+
+    <!-- TAB 1: VERTICAL PITCH & ROI -->
+    <section class="tab-panel active" id="tab-pitch">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Tavant Account &amp; Vertical Playbook</h2>
+              <p class="card-sub">Select the prospect's industry and buyer persona to load the right Tavant pitch &amp; battlecards.</p>
+            </div>
+          </div>
+
+          <div class="pill-group" id="vertical-pills">
+            <button class="pill" type="button" data-vert="lending" aria-pressed="true">Financial Services &amp; Mortgage</button>
+            <button class="pill" type="button" data-vert="manufacturing" aria-pressed="false">Manufacturing &amp; Aftermarket</button>
+            <button class="pill" type="button" data-vert="media" aria-pressed="false">Media &amp; Entertainment</button>
+            <button class="pill" type="button" data-vert="platform" aria-pressed="false">Tavant Platform™ (AI &amp; Data)</button>
+          </div>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label for="persona-select">Target Buyer Persona</label>
+            <select id="persona-select"></select>
+          </div>
+
+          <div class="solution-box">
+            <h4 id="sol-name">Touchless® Automation &amp; LO.ai</h4>
+            <p id="sol-hook"></p>
+            <div class="proof-chips" id="sol-proofs"></div>
+          </div>
+
+          <h3 style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:16px 0 8px;">Objection Battlecards (Click to open)</h3>
+          <div id="objections-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Live Prospect ROI Estimator</h2>
+              <p class="card-sub">Model an indicative business case during discovery or drop straight into your Outlook pitch.</p>
+            </div>
+          </div>
+
+          <div class="roi-big">
+            <small id="roi-headline-label">Estimated Annual Value Impact</small>
+            <div class="amount" id="roi-annual">$0</div>
+            <div class="roi-metrics">
+              <div><strong id="roi-m1">--</strong><br />Efficiency Gain</div>
+              <div><strong id="roi-m2">--</strong><br />Typical Payback</div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="slider-vol"><span id="lbl-vol">Monthly Loan Volume</span>: <strong id="val-vol" style="color:var(--navy);">500</strong></label>
+              <input id="slider-vol" type="range" min="100" max="5000" step="50" value="500" />
+            </div>
+            <div class="field">
+              <label for="slider-cost"><span id="lbl-cost">Avg. Processing Cost / Unit ($)</span>: <strong id="val-cost" style="color:var(--navy);">$1,200</strong></label>
+              <input id="slider-cost" type="range" min="200" max="3500" step="50" value="1200" />
+            </div>
+            <div class="field">
+              <label for="slider-lift"><span id="lbl-lift">Target Automation Efficiency (%)</span>: <strong id="val-lift" style="color:var(--navy);">35%</strong></label>
+              <input id="slider-lift" type="range" min="15" max="65" step="5" value="35" />
+            </div>
+          </div>
+
+          <p style="font-size:0.74rem; color:var(--muted); margin:12px 0 14px;">Directional discovery estimate based on Tavant's published Touchless® / AI automation benchmarks. Validate actual baselines during technical discovery.</p>
+
+          <button class="btn btn-accent" id="btn-push-roi" type="button" style="width:100%;">Use this ROI in Outlook Outreach →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OUTLOOK OUTREACH & INVITE -->
+    <section class="tab-panel" id="tab-outreach">
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Prospect &amp; Cadence Builder</h2>
+              <p class="card-sub">Fill in prospect details to generate tailored Tavant messaging for Outlook or LinkedIn.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="row-2">
+              <div class="field"><label for="out-name">Prospect Name</label><input id="out-name" type="text" value="Sarah Jenkins" /></div>
+              <div class="field"><label for="out-company">Company</label><input id="out-company" type="text" value="Summit Home Lending" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="out-email">Prospect Email</label><input id="out-email" type="email" value="sarah.jenkins@example.com" /></div>
+              <div class="field"><label for="out-step">Touchpoint</label>
+                <select id="out-step">
+                  <option value="day1">Day 1 · Cold Value Email</option>
+                  <option value="linkedin">Day 3 · LinkedIn Connection Note</option>
+                  <option value="day7">Day 7 · ROI &amp; Proof Follow-Up</option>
+                  <option value="invite">Discovery Call Confirmation</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="out-trigger">Recent Company Trigger / Note (optional)</label>
+              <input id="out-trigger" type="text" placeholder="e.g. Expanding HELOC volume / Hiring Encompass admins / Warranty cost initiative" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-navy" id="btn-gen-msg" type="button">Regenerate Tailored Pitch</button>
+              <button class="btn btn-ghost" id="btn-save-to-pipeline" type="button">+ Save Prospect to Pipeline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Ready-to-Send Outlook Draft</h2>
+              <p class="card-sub">Launches directly into Microsoft Outlook Web/Desktop—no IT setup required.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field"><label for="out-subject">Email Subject</label><input id="out-subject" type="text" /></div>
+            <div class="field"><label for="out-body">Message Body</label><textarea id="out-body"></textarea></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-outlook" id="btn-outlook-web" href="#" target="_blank" rel="noopener noreferrer">Open in Outlook Web</a>
+              <button class="btn btn-navy" id="btn-outlook-api" type="button">Send via Outlook API</button>
+              <a class="btn btn-ghost" id="btn-outlook-app" href="#">Outlook Desktop</a>
+              <button class="btn btn-ghost" id="btn-copy-email" type="button">Copy</button>
+              <button class="btn btn-green" id="btn-download-ics" type="button">Download .ics Invite</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SALESFORCE PIPELINE & CSV -->
+    <section class="tab-panel" id="tab-pipeline">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Inside Sales Lead &amp; Call Tracker</h2>
+              <p class="card-sub">Track active accounts, advance stages, jump into Salesforce, or export Data-Loader-ready CSV.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-navy btn-sm" id="btn-sync-sf-api" type="button">Push All to Salesforce API</button>
+              <button class="btn btn-sf btn-sm" id="btn-export-sf" type="button">Export Salesforce CSV</button>
+            </div>
+          </div>
+          <div id="pipeline-list" style="display:grid; gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Log New Prospect / Call</h2>
+              <p class="card-sub">Capture BANT/MEDDIC notes and queue for Salesforce sync.</p>
+            </div>
+          </div>
+          <form class="field-grid" id="lead-form">
+            <div class="row-2">
+              <div class="field"><label for="l-name">Contact Name</label><input id="l-name" type="text" placeholder="e.g. David Chen" required /></div>
+              <div class="field"><label for="l-company">Account / Company</label><input id="l-company" type="text" placeholder="e.g. Apex Equipment OEM" required /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="l-email">Work Email</label><input id="l-email" type="email" placeholder="david@company.com" required /></div>
+              <div class="field"><label for="l-val">Est. Value ($)</label><input id="l-val" type="number" min="1000" step="5000" value="120000" required /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="l-vert">Tavant Vertical</label>
+                <select id="l-vert">
+                  <option>Financial Services &amp; Mortgage</option>
+                  <option>Manufacturing &amp; Aftermarket</option>
+                  <option>Media &amp; Entertainment</option>
+                  <option>Tavant Platform™ (AI &amp; Data)</option>
+                </select>
+              </div>
+              <div class="field"><label for="l-stage">Stage</label>
+                <select id="l-stage">
+                  <option>New</option>
+                  <option>Contacted</option>
+                  <option>Discovery</option>
+                  <option>SQL / Qualified</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="l-notes">Discovery / MEDDIC Notes</label><input id="l-notes" type="text" placeholder="e.g. Uses Encompass, high doc-review cost, Q2 budget" /></div>
+            <button class="btn btn-accent" type="submit">Add to Pipeline</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Integrations & Rep Profile Modal -->
+  <div class="modal-backdrop" id="connect-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="cm-title" style="margin:0; font-size:1.15rem; color:var(--navy);">Rep Profile · Salesforce &amp; Outlook Setup</h3>
+        <button class="btn btn-ghost btn-sm" id="btn-close-connect" type="button">Close</button>
+      </div>
+      <p style="margin:0 0 14px; font-size:0.83rem; color:var(--muted);">Personalize your email signature and link your Tavant Salesforce org URL for one-click deep links.</p>
+      <form class="field-grid" id="cfg-form">
+        <div class="row-2">
+          <div class="field"><label for="cfg-rep">Your Name</label><input id="cfg-rep" type="text" placeholder="e.g. Your Name" /></div>
+          <div class="field"><label for="cfg-role">Your Title / Territory</label><input id="cfg-role" type="text" placeholder="Business Development · Inside Sales" /></div>
+        </div>
+        <div class="field">
+          <label for="cfg-sf-url">Salesforce Org URL (for 1-click account search)</label>
+          <input id="cfg-sf-url" type="url" placeholder="https://tavant.lightning.force.com" />
+        </div>
+        <div style="background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:0.8rem; color:var(--muted); line-height:1.5;">
+          <strong style="color:var(--navy);">Direct API Sync (Requires IT Approval):</strong><br />
+          • <strong>Outlook:</strong> Works now via Outlook Web compose deep-links &amp; <code>.ics</code> invites. For automated tracking, connect Microsoft Graph API (<code>Mail.Send</code>, <code>Calendars.ReadWrite</code>).<br />
+          • <strong>Salesforce:</strong> Works now via org deep-links &amp; Data-Loader CSV export. For auto-logging, connect a Salesforce Connected App (OAuth2 + <code>/services/data/v60.0/sobjects/Lead</code>).
+        </div>
+        <button class="btn btn-navy" type="submit">Save Preferences</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const PLAYBOOKS = {
+      lending: {
+        label: 'Financial Services & Mortgage',
+        product: 'Touchless® Automation, Touchless® LO.ai & FinConnect',
+        personas: ['VP of Mortgage Operations', 'Chief Information Officer (CIO)', 'Head of Loan Origination', 'SVP of Underwriting'],
+        hook: 'Help US mortgage lenders cut manual document processing and underwriting bottlenecks—powering 1 in 3 US home loans with AI-driven loan automation that integrates natively with Encompass.',
+        proofs: ['Up to 14:1 First-Year ROI', '77% Processing Cost Reduction', '4.5× Underwriting Capacity', 'Up to 70% Faster Loan Processing'],
+        volLabel: 'Monthly Loan Volume',
+        costLabel: 'Avg. Cost per Loan ($)',
+        liftLabel: 'Target Automation Savings (%)',
+        defaults: { vol: 600, cost: 1400, lift: 35 },
+        objections: [
+          { q: '“We already run ICE Encompass and don’t want to rip and replace.”', a: 'Tavant does not replace Encompass—Touchless® Automation and FinConnect plug directly into Encompass to automate document extraction, income/credit validation, and multi-AUS decisioning so you get faster ROI from your existing LOS.' },
+          { q: '“Loan volumes are tight right now; we’re freezing big IT projects.”', a: 'That’s exactly why lenders deploy Touchless® LO.ai and Touchless® Documents—lowering cost-to-originate by up to 77% and boosting loan officer productivity 40–50% without adding headcount.' },
+          { q: '“How do we trust AI with mortgage compliance and audit trails?”', a: 'Every decision in Touchless® Automation logs full auditability and investor-guideline traceability, reducing manual errors and document exceptions by 30–40%.' }
+        ]
+      },
+      manufacturing: {
+        label: 'Manufacturing & Aftermarket',
+        product: 'Warranty.AI, Field.AI, Price.AI & Contract.AI',
+        personas: ['VP of Aftermarket & Service', 'Director of Warranty Operations', 'Chief Digital Officer (OEM)', 'Head of Parts & Pricing'],
+        hook: 'Turn warranty and aftermarket service from a cost center into a profit engine—automating claims adjudication, supplier recovery, field technician guidance, and dynamic parts pricing.',
+        proofs: ['AI Claims & Supplier Recovery', 'Faster Field First-Time Fix', 'Dynamic Parts Pricing (Price.AI)', 'Connected Dealer Portal (Connect.AI)'],
+        volLabel: 'Monthly Warranty / Service Claims',
+        costLabel: 'Avg. Cost per Claim ($)',
+        liftLabel: 'Recovery & Leakage Savings (%)',
+        defaults: { vol: 1800, cost: 420, lift: 25 },
+        objections: [
+          { q: '“Our dealer network already has a legacy ERP/warranty portal.”', a: 'Warranty.AI and Connect.AI layer AI triage, fraud/anomaly detection, and automated supplier recovery directly over SAP, Oracle, or Salesforce without disrupting dealer workflows.' },
+          { q: '“Our service data is messy across PDFs and technician notes.”', a: 'Knowledge.AI and Quality.AI ingest unstructured technician notes and manuals to surface root causes and early recall signals automatically.' }
+        ]
+      },
+      media: {
+        label: 'Media & Entertainment',
+        product: 'Contextual AI, Audience Intelligence & Digital Engineering',
+        personas: ['SVP of Ad Sales & Revenue Ops', 'VP of Streaming & Digital Product', 'Chief Data Officer'],
+        hook: 'Unlock higher ad yield and viewer retention with contextual AI, hyper-personalized content discovery, and cloud-native streaming & revenue platforms.',
+        proofs: ['Contextual AI Advertising', 'Hyper-Personalized Discovery', 'Cloud & Data Modernization', 'AWS / Google Cloud Partner'],
+        volLabel: 'Monthly Active Subscribers (in thousands)',
+        costLabel: 'Annual ARPU / Ad Yield Lift Base ($)',
+        liftLabel: 'Target Revenue / Retention Lift (%)',
+        defaults: { vol: 800, cost: 35, lift: 15 },
+        objections: [
+          { q: '“We have an internal product engineering team.”', a: 'Tavant works as a specialized AI & Data accelerator alongside internal teams—bringing pre-built contextual AI and data-governance accelerators to cut time-to-market in half.' }
+        ]
+      },
+      platform: {
+        label: 'Tavant Platform™ (AI & Data)',
+        product: 'Tavant Platform™ · Agentic Software Engineering & AIgnite™',
+        personas: ['CIO / CTO', 'VP of Data & AI', 'VP of Software Engineering'],
+        hook: 'Move past stalled AI pilots into production with Tavant Platform™—combining agentic software engineering, legacy app modernization, and governed enterprise data platforms.',
+        proofs: ['Agentic Software Engineering', 'Legacy Modernization Accelerators', 'Salesforce / Microsoft / AWS / GCP Partner', 'AIM Research PeMa Leader 2026'],
+        volLabel: 'Engineering & Ops Team Size',
+        costLabel: 'Avg. Monthly Fully-Loaded Cost ($)',
+        liftLabel: 'Agentic Productivity Gain (%)',
+        defaults: { vol: 120, cost: 9500, lift: 30 },
+        objections: [
+          { q: '“We’re already testing Copilot / generic LLMs.”', a: 'Generic copilots speed up snippets, but Tavant Platform™ orchestrates domain-trained AI agents across legacy codebases, data governance, and compliance—driving measurable production ROI.' }
+        ]
+      }
+    };
+
+    const STORE_LEADS = 'tavant_bd_leads_v1';
+    const STORE_CFG = 'tavant_bd_cfg_v1';
+
+    let cfg = (function () {
+      try { const s = localStorage.getItem(STORE_CFG); if (s) return JSON.parse(s); } catch (e) {}
+      return { rep: 'Tavant Inside Sales Rep', role: 'Business Development · Inside Sales', sfUrl: 'https://login.salesforce.com' };
+    })();
+
+    const DEFAULT_LEADS = [
+      { id: 'ld1', name: 'Sarah Jenkins', company: 'Summit Home Lending', email: 'sarah.jenkins@example.com', vertical: 'Financial Services & Mortgage', stage: 'Discovery', value: 185000, notes: 'Runs Encompass; interested in Touchless® LO.ai pilot for Q2.' },
+      { id: 'ld2', name: 'Marcus Vance', company: 'Kestrel Industrial OEM', email: 'm.vance@example.com', vertical: 'Manufacturing & Aftermarket', stage: 'Contacted', value: 240000, notes: 'High warranty leakage across dealer network; pitched Warranty.AI.' },
+      { id: 'ld3', name: 'Priya Nair', company: 'Horizon Regional Bank', email: 'pnair@example.com', vertical: 'Tavant Platform™ (AI & Data)', stage: 'SQL / Qualified', value: 320000, notes: 'Legacy loan servicing modernization + AIgnite™ compliance.' }
+    ];
+
+    let leads = (function () {
+      try { const s = localStorage.getItem(STORE_LEADS); if (s) return JSON.parse(s); } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_LEADS));
+    })();
+
+    let curVert = 'lending';
+    let lastRoiSummary = '$2.9M/yr est. savings';
+
+    function saveLeads() { try { localStorage.setItem(STORE_LEADS, JSON.stringify(leads)); } catch (e) {} }
+    function saveCfg() { try { localStorage.setItem(STORE_CFG, JSON.stringify(cfg)); } catch (e) {} }
+
+    let toastT = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { t.classList.remove('show'); }, 2500);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+      });
+    }
+
+    function fmtMoney(n) {
+      if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+      if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+      return '$' + Math.round(n);
+    }
+
+    /* Live Dual Clocks (Bengaluru IST + US Eastern) */
+    function updateClocks() {
+      const now = new Date();
+      const istStr = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(now);
+      const estStr = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }).format(now);
+      const estHr = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }).format(now), 10) % 24;
+      document.getElementById('clock-ist').textContent = 'BLR ' + istStr + ' IST';
+      document.getElementById('clock-est').textContent = 'US ' + estStr + ' EST';
+      const cw = document.getElementById('call-window-pill');
+      if (estHr >= 9 && estHr < 17) {
+        cw.textContent = 'US Call Window: OPEN';
+        cw.style.color = '#86EFAC';
+      } else {
+        cw.textContent = 'US Offline · Queue Emails';
+        cw.style.color = '#FDBA74';
+      }
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    /* Tabs */
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.setAttribute('aria-selected', String(b.dataset.tab === name));
+      });
+      document.querySelectorAll('.tab-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'tab-' + name);
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+    });
+
+    /* Vertical & ROI Rendering */
+    function renderVertical() {
+      const pb = PLAYBOOKS[curVert];
+      document.querySelectorAll('[data-vert]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.vert === curVert));
+      });
+      const ps = document.getElementById('persona-select');
+      ps.innerHTML = pb.personas.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('');
+      document.getElementById('sol-name').textContent = pb.product;
+      document.getElementById('sol-hook').textContent = pb.hook;
+      document.getElementById('sol-proofs').innerHTML = pb.proofs.map(function (pr) {
+        return '<span class="proof-chip">' + esc(pr) + '</span>';
+      }).join('');
+
+      document.getElementById('objections-list').innerHTML = pb.objections.map(function (o, i) {
+        return '<div class="objection-item' + (i === 0 ? ' open' : '') + '">' +
+          '<button class="objection-btn" type="button"><span>' + esc(o.q) + '</span><span>▾</span></button>' +
+          '<div class="objection-body">' + esc(o.a) + '</div></div>';
+      }).join('');
+
+      document.querySelectorAll('.objection-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { btn.parentElement.classList.toggle('open'); });
+      });
+
+      document.getElementById('lbl-vol').textContent = pb.volLabel;
+      document.getElementById('lbl-cost').textContent = pb.costLabel;
+      document.getElementById('lbl-lift').textContent = pb.liftLabel;
+
+      const sVol = document.getElementById('slider-vol');
+      const sCost = document.getElementById('slider-cost');
+      const sLift = document.getElementById('slider-lift');
+      sVol.max = curVert === 'platform' ? 500 : 5000;
+      sVol.min = curVert === 'platform' ? 10 : 100;
+      sVol.step = curVert === 'platform' ? 10 : 50;
+      sVol.value = pb.defaults.vol;
+
+      sCost.max = curVert === 'platform' ? 15000 : (curVert === 'media' ? 200 : 3500);
+      sCost.min = curVert === 'media' ? 5 : 100;
+      sCost.step = curVert === 'media' ? 5 : 50;
+      sCost.value = pb.defaults.cost;
+
+      sLift.value = pb.defaults.lift;
+      calcROI();
+    }
+
+    function calcROI() {
+      const vol = Number(document.getElementById('slider-vol').value);
+      const cost = Number(document.getElementById('slider-cost').value);
+      const lift = Number(document.getElementById('slider-lift').value);
+      document.getElementById('val-vol').textContent = vol.toLocaleString();
+      document.getElementById('val-cost').textContent = '$' + cost.toLocaleString();
+      document.getElementById('val-lift').textContent = lift + '%';
+
+      const annual = vol * cost * 12 * (lift / 100);
+      const payback = Math.max(2, Math.round(12 / Math.max(1.5, lift / 10)));
+      document.getElementById('roi-annual').textContent = fmtMoney(annual) + ' / yr';
+      document.getElementById('roi-m1').textContent = lift + '% faster';
+      document.getElementById('roi-m2').textContent = '~' + payback + ' months';
+      lastRoiSummary = fmtMoney(annual) + '/year (' + lift + '% efficiency gain)';
+    }
+
+    ['slider-vol', 'slider-cost', 'slider-lift'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', calcROI);
+    });
+
+    document.getElementById('vertical-pills').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-vert]');
+      if (!b) return;
+      curVert = b.dataset.vert;
+      
+    /* Live Vercel Backend API Calls (/api/outlook & /api/salesforce) */
+    const btnOutApi = document.getElementById('btn-outlook-api');
+    if (btnOutApi) {
+      btnOutApi.addEventListener('click', function () {
+        const payload = {
+          to: document.getElementById('out-email').value.trim(),
+          subject: document.getElementById('out-subject').value.trim(),
+          body: document.getElementById('out-body').value.trim()
+        };
+        if (!payload.to) { showToast('Enter a prospect email first'); return; }
+        fetch('/api/outlook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+          .then(function (res) {
+            if (res.ok) showToast('Sent via Microsoft Graph Outlook API!');
+            else showToast(res.data.error || 'Deploy on Vercel + add MS Graph env vars first');
+          }).catch(function () {
+            showToast('Deploy on Vercel with /api/outlook to send directly (or use Open in Outlook Web)');
+          });
+      });
+    }
+
+    const btnSfApi = document.getElementById('btn-sync-sf-api');
+    if (btnSfApi) {
+      btnSfApi.addEventListener('click', function () {
+        fetch('/api/salesforce', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads: leads })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+          .then(function (res) {
+            if (res.ok) showToast('Synced ' + (res.data.created || leads.length) + ' leads to Salesforce!');
+            else showToast(res.data.error || 'Deploy on Vercel + add Salesforce env vars first');
+          }).catch(function () {
+            showToast('Deploy on Vercel with /api/salesforce to sync live (or use Export CSV)');
+          });
+      });
+    }
+
+    renderVertical();
+      generateOutreach();
+    });
+
+    document.getElementById('btn-push-roi').addEventListener('click', function () {
+      generateOutreach();
+      switchTab('outreach');
+      showToast('ROI model inserted into Outlook pitch');
+    });
+
+    /* Outreach Generator + Outlook Links + .ics Calendar Invite */
+    function generateOutreach() {
+      const pb = PLAYBOOKS[curVert];
+      const name = document.getElementById('out-name').value.trim() || 'there';
+      const first = name.split(' ')[0];
+      const company = document.getElementById('out-company').value.trim() || 'your team';
+      const email = document.getElementById('out-email').value.trim();
+      const step = document.getElementById('out-step').value;
+      const trigger = document.getElementById('out-trigger').value.trim();
+      const persona = document.getElementById('persona-select').value || 'Leadership';
+
+      let subj = '';
+      let body = '';
+      const trigLine = trigger ? ('Noticed ' + company + ' is focused on ' + trigger + '—') : ('Working with ' + persona + ' leaders across ' + pb.label + ', ');
+
+      if (step === 'day1') {
+        subj = 'Quick idea for ' + company + ' (' + pb.product.split(',')[0] + ')';
+        body = 'Hi ' + first + ',\n\n' + trigLine + 'most teams tell us manual workflows are still eating into margins.\n\n' +
+          'At Tavant, we help ' + pb.label + ' leaders deploy ' + pb.product + '—delivering benchmarks like ' + pb.proofs[0] + ' and ' + pb.proofs[1] + '.\n\n' +
+          'Based on a quick directional model for ' + company + ', automating just a slice of this workflow could unlock roughly ' + lastRoiSummary + '.\n\n' +
+          'Open to a 15-minute walkthrough next week to see if this fits your 2026 roadmap?\n\nBest,\n' + cfg.rep + '\n' + cfg.role + ' · Tavant';
+      } else if (step === 'linkedin') {
+        subj = 'LinkedIn Note (under 300 chars)';
+        body = 'Hi ' + first + ' — love what ' + company + ' is building in ' + pb.label + '. We help teams cut manual ops using ' + pb.product.split(',')[0] + ' (' + pb.proofs[0] + '). Would love to connect and share a quick benchmark!';
+      } else if (step === 'day7') {
+        subj = 'Re: ' + company + ' — ' + lastRoiSummary + ' benchmark';
+        body = 'Hi ' + first + ',\n\nFloating this back up in case timing is better this week. Even a focused 60-day pilot of ' + pb.product.split(',')[0] + ' typically pays back quickly without ripping out your existing stack.\n\nHappy to send over a 1-page case study relevant to ' + company + '—worth a look?\n\nBest,\n' + cfg.rep + '\nTavant';
+      } else {
+        subj = 'Tavant × ' + company + ' · 20-Min Discovery Call';
+        body = 'Hi ' + first + ',\n\nLooking forward to our quick session on ' + pb.product + '.\n\nAgenda:\n1. Current bottlenecks at ' + company + '\n2. 10-min live demo & ' + pb.proofs[0] + ' benchmark\n3. Next steps (only if it’s a fit)\n\nBest,\n' + cfg.rep + '\n' + cfg.role + ' · Tavant';
+      }
+
+      document.getElementById('out-subject').value = subj;
+      document.getElementById('out-body').value = body;
+      syncOutlookLinks();
+    }
+
+    function syncOutlookLinks() {
+      const to = document.getElementById('out-email').value.trim();
+      const sub = document.getElementById('out-subject').value;
+      const body = document.getElementById('out-body').value;
+      document.getElementById('btn-outlook-web').href =
+        'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(to) +
+        '&subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+      document.getElementById('btn-outlook-app').href =
+        'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+    }
+
+    ['out-email', 'out-subject', 'out-body'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', syncOutlookLinks);
+    });
+    document.getElementById('out-step').addEventListener('change', generateOutreach);
+    document.getElementById('btn-gen-msg').addEventListener('click', function () { generateOutreach(); showToast('Pitch regenerated'); });
+
+    document.getElementById('btn-copy-email').addEventListener('click', function () {
+      const txt = 'Subject: ' + document.getElementById('out-subject').value + '\n\n' + document.getElementById('out-body').value;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      showToast('Copied email to clipboard');
+    });
+
+    document.getElementById('btn-download-ics').addEventListener('click', function () {
+      const company = document.getElementById('out-company').value.trim() || 'Prospect';
+      const email = document.getElementById('out-email').value.trim();
+      const start = new Date(Date.now() + 24 * 3600 * 1000);
+      start.setMinutes(0, 0, 0);
+      const end = new Date(start.getTime() + 30 * 60 * 1000);
+      function icsD(d) { return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Tavant BD Hub//EN',
+        'BEGIN:VEVENT',
+        'UID:tavant-' + Date.now() + '@tavant.com',
+        'DTSTAMP:' + icsD(new Date()),
+        'DTSTART:' + icsD(start),
+        'DTEND:' + icsD(end),
+        'SUMMARY:Tavant x ' + company + ' — AI & Automation Discovery',
+        'DESCRIPTION:Agenda: ' + PLAYBOOKS[curVert].product + ' walkthrough (' + lastRoiSummary + ').',
+        email ? ('ATTENDEE;RSVP=TRUE:mailto:' + email) : '',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean).join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Tavant-' + company.replace(/[^a-z0-9]+/gi, '-') + '-Discovery.ics';
+      a.click();
+      showToast('Outlook .ics calendar invite downloaded');
+    });
+
+    document.getElementById('btn-save-to-pipeline').addEventListener('click', function () {
+      leads.unshift({
+        id: 'ld' + Date.now(),
+        name: document.getElementById('out-name').value.trim() || 'New Prospect',
+        company: document.getElementById('out-company').value.trim() || 'Account',
+        email: document.getElementById('out-email').value.trim() || 'contact@example.com',
+        vertical: PLAYBOOKS[curVert].label,
+        stage: 'Contacted',
+        value: 150000,
+        notes: 'Sent ' + document.getElementById('out-step').value + ' · ' + lastRoiSummary
+      });
+      saveLeads();
+      renderPipeline();
+      showToast('Saved to Salesforce pipeline');
+    });
+
+    /* Pipeline & Salesforce Export */
+    const STAGES = ['New', 'Contacted', 'Discovery', 'SQL / Qualified'];
+    function renderPipeline() {
+      const total = leads.reduce(function (acc, l) { return acc + Number(l.value || 0); }, 0);
+      const sqls = leads.filter(function (l) { return l.stage === 'SQL / Qualified'; }).length;
+      document.getElementById('kpi-pipeline').textContent = fmtMoney(total);
+      document.getElementById('kpi-leads').textContent = leads.length;
+      document.getElementById('kpi-sql').textContent = sqls;
+
+      const sfBase = (cfg.sfUrl || 'https://login.salesforce.com').replace(/\/$/, '');
+      const el = document.getElementById('pipeline-list');
+      el.innerHTML = leads.map(function (l) {
+        const cls = l.stage === 'SQL / Qualified' ? 'st-sql' : l.stage === 'Discovery' ? 'st-discovery' : l.stage === 'Contacted' ? 'st-contacted' : 'st-new';
+        const sfLink = sfBase + '/lightning/r/Lead/list';
+        return '<div class="lead-row">' +
+          '<div style="flex:1; min-width:210px;">' +
+            '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<strong style="color:var(--navy);">' + esc(l.company) + '</strong>' +
+              '<span class="stage-badge ' + cls + '">' + esc(l.stage) + '</span>' +
+              '<span style="font-family:var(--mono); font-size:0.78rem; color:var(--green); font-weight:700;">' + fmtMoney(l.value) + '</span>' +
+            '</div>' +
+            '<div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">' + esc(l.name) + ' · ' + esc(l.vertical) + '</div>' +
+            (l.notes ? '<div style="font-size:0.78rem; color:#334155; margin-top:4px;">' + esc(l.notes) + '</div>' : '') +
+          '</div>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-adv="' + l.id + '">Advance Stage</button>' +
+            '<button class="btn btn-outlook btn-sm" type="button" data-mail="' + l.id + '">Pitch</button>' +
+            '<a class="btn btn-sf btn-sm" href="' + esc(sfLink) + '" target="_blank" rel="noopener noreferrer">Salesforce</a>' +
+          '</div></div>';
+      }).join('');
+
+      el.querySelectorAll('[data-adv]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const item = leads.find(function (x) { return x.id === b.dataset.adv; });
+          if (!item) return;
+          item.stage = STAGES[(STAGES.indexOf(item.stage) + 1) % STAGES.length];
+          saveLeads();
+          renderPipeline();
+          showToast(item.company + ' → ' + item.stage);
+        });
+      });
+
+      el.querySelectorAll('[data-mail]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const item = leads.find(function (x) { return x.id === b.dataset.mail; });
+          if (!item) return;
+          document.getElementById('out-name').value = item.name;
+          document.getElementById('out-company').value = item.company;
+          document.getElementById('out-email').value = item.email;
+          document.getElementById('out-trigger').value = item.notes || '';
+          generateOutreach();
+          switchTab('outreach');
+        });
+      });
+    }
+
+    document.getElementById('lead-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      leads.unshift({
+        id: 'ld' + Date.now(),
+        name: document.getElementById('l-name').value.trim(),
+        company: document.getElementById('l-company').value.trim(),
+        email: document.getElementById('l-email').value.trim(),
+        vertical: document.getElementById('l-vert').value,
+        stage: document.getElementById('l-stage').value,
+        value: Number(document.getElementById('l-val').value || 100000),
+        notes: document.getElementById('l-notes').value.trim()
+      });
+      this.reset();
+      saveLeads();
+      renderPipeline();
+      showToast('Prospect logged');
+    });
+
+    document.getElementById('btn-export-sf').addEventListener('click', function () {
+      const headers = ['FirstName', 'LastName', 'Company', 'Email', 'Status', 'Industry', 'AnnualRevenue', 'Description', 'LeadSource'];
+      const rows = leads.map(function (l) {
+        const parts = (l.name || '').trim().split(/\s+/);
+        const fn = parts[0] || '';
+        const ln = parts.slice(1).join(' ') || 'Contact';
+        return [fn, ln, l.company, l.email, l.stage, l.vertical, l.value, l.notes, 'Tavant Inside Sales Hub'].map(function (v) {
+          return '"' + String(v || '').replace(/"/g, '""') + '"';
+        }).join(',');
+      });
+      const csv = [headers.join(',')].concat(rows).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tavant-salesforce-leads.csv';
+      a.click();
+      showToast('Salesforce Data-Loader CSV exported');
+    });
+
+    /* Rep Profile & Salesforce/Outlook Config Modal */
+    const modal = document.getElementById('connect-modal');
+    document.getElementById('btn-open-connect').addEventListener('click', function () {
+      document.getElementById('cfg-rep').value = cfg.rep;
+      document.getElementById('cfg-role').value = cfg.role;
+      document.getElementById('cfg-sf-url').value = cfg.sfUrl;
+      modal.classList.add('open');
+    });
+    document.getElementById('btn-close-connect').addEventListener('click', function () { modal.classList.remove('open'); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('cfg-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      cfg.rep = document.getElementById('cfg-rep').value.trim() || 'Tavant Inside Sales Rep';
+      cfg.role = document.getElementById('cfg-role').value.trim() || 'Business Development · Inside Sales';
+      cfg.sfUrl = document.getElementById('cfg-sf-url').value.trim() || 'https://login.salesforce.com';
+      saveCfg();
+      document.getElementById('rep-subtitle').textContent = cfg.rep + ' · ' + cfg.role;
+      modal.classList.remove('open');
+      generateOutreach();
+      renderPipeline();
+      showToast('Profile & Salesforce org saved');
+    });
+
+    renderVertical();
+    generateOutreach();
+    renderPipeline();
+  })();
+  </script>
+</body>
+</html>
